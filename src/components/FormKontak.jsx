@@ -180,7 +180,7 @@ export default function FormKontak() {
             )}
 
             <p className="text-xs text-muted-foreground mt-4 pt-2 border-t border-border">
-                *Pengiriman pesan masih belum terhubung🙏.
+                Form ini belum mengirim pesan. Untuk menyapa saya, tulis pesan di halaman Buku Tamu.
             </p>
             
 
