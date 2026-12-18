@@ -1,4 +1,3 @@
-
 import { Suspense } from "react";
 import FilterProyek from "@/components/FilterProyek";
 import { supabase } from "@/lib/supabase";

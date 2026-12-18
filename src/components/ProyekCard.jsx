@@ -34,13 +34,14 @@ function getValidImageSrc(url) {
 }
 
 function getCategoryVariant(kategori) {
-  switch (kategori.trim().toLowerCase()) {
+  switch (kategori.trim().toLowerCase().replace(/[^a-z0-9]/g, "")) {
     case "html":
       return "html";
     case "css":
       return "css";
     case "javascript":
     case "js":
+    case "nextjs":
     case "responsive":
     case "codepen":
       return "javascript";

@@ -13,6 +13,10 @@ const daftarKategori = [
     "Next.js",
 ];
 
+function normalisasiKategori(nilai) {
+    return String(nilai).trim().toLowerCase().replace(/[^a-z0-9]/g, "");
+}
+
 export default function FilterProyek({ proyek = [] }) {
     const [kategori, setKategori] = useState("Semua");
     const [kata, setKata] = useState("");
@@ -21,14 +25,12 @@ export default function FilterProyek({ proyek = [] }) {
 
     const hasil = proyek.filter((p) => {
         const kategoriProyek = Array.isArray(p.kategori)
-            ? p.kategori.map((item) =>
-                String(item).trim().toLowerCase()
-            )
+            ? p.kategori.map(normalisasiKategori)
             : String(p.kategori || "")
                 .split(",")
-                .map((item) => item.trim().toLowerCase());
+                .map(normalisasiKategori);
 
-        const kategoriTombol = kategori.toLowerCase();
+        const kategoriTombol = normalisasiKategori(kategori);
 
         const cocokKategori =
             kategori === "Semua" ||
