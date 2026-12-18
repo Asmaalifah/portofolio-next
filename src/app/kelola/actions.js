@@ -29,8 +29,27 @@ export async function sematkanPesan(formData) {
     }
 
     const id = formData.get("id");
-    const sematkan = formData.get("sematkan") === "ya";
-    await supabaseAdmin.from("buku_tamu").update({ disematkan: sematkan }).eq("id", id);
+    const nilaiSematan = formData.get("sematkan");
+    if (typeof id !== "string" || id === "") {
+        throw new Error("ID pesan buku tamu tidak valid.");
+    }
+    if (nilaiSematan !== "ya" && nilaiSematan !== "tidak") {
+        throw new Error("Status sematan tidak valid.");
+    }
+
+    const { data, error } = await supabaseAdmin
+        .from("buku_tamu")
+        .update({ disematkan: nilaiSematan === "ya" })
+        .eq("id", id)
+        .select("id")
+        .maybeSingle();
+
+    if (error) {
+        throw new Error(`Gagal mengubah sematan pesan: ${error.message}`);
+    }
+    if (!data) {
+        throw new Error("Pesan buku tamu tidak ditemukan.");
+    }
 
     revalidatePath("/kelola");
     revalidatePath("/buku-tamu");
